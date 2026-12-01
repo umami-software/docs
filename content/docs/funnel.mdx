@@ -15,7 +15,8 @@ By analyzing the funnel, users can make informed decisions to optimize the websi
 
 The insight works by displaying the counts of users that reach each URL or event and the drop-off rate from the previous step.
 The funnel uses specific order criteria, which requires step completion in a required order.
-The user may navigate to other URLs or events in between the funnel steps, but must complete the funnel steps in order to be counted as a conversion.
+By default, the user may navigate to other URLs or events in between the funnel steps, but must complete the funnel steps in order to be counted as a conversion.
+To require that nothing happens in between, turn on [strict order](#strict-order).
 
 ## Parameters
 
@@ -53,6 +54,20 @@ Continue to add steps until your desired funnel conditions are completed. Umami 
 To edit or delete a funnel, click the ellipsis for that specific funnel.
 
 ![image](/images/docs/funnel-edit.png)
+
+## Strict order
+
+<Badge>v3.6.0</Badge>
+
+By default, a funnel counts a visitor at a step if they reach it after the previous step within the window, no matter what they did in between.
+With **Strict order** on, each step must be the very next page view or event in the visit, with nothing in between.
+
+For example, with the funnel `/pricing` → `/signup`, a visitor who goes `/pricing` → `/features` → `/signup` converts by default, but not with strict order.
+
+To turn it on, edit the funnel and check **Strict order**. Strict funnels show a **Strict order** badge next to their name.
+
+- **What counts as in between**: Any page view or custom event, including events on the same page. For example, a tracked button click between `/pricing` and `/signup` means the visitor doesn't convert in a strict funnel. Web vitals (performance) data is never counted.
+- **Matching steps**: A page step only matches page views, and an event step only matches custom events.
 
 ## Maximized view
 
