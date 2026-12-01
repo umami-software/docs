@@ -5,6 +5,26 @@ description: Notable changes to Umami Cloud and the Umami Cloud API, including n
 
 This page documents notable changes made to **Umami Cloud (cloud.umami.is)** and **API (api.umami.is)**.
 
+## December 1, 2026
+
+**Funnels**
+
+- Added [strict order](/docs/funnel#strict-order) for funnels. With it on, each step must be the very next page view or event in the visit, with nothing in between.
+- Funnel steps now match by step type: a page step matches only page views, and an event step matches only custom events.
+
+**API: Funnels**
+
+- `POST /api/websites/:websiteId/funnels` and `POST /api/websites/:websiteId/funnels/:funnelId`: Accept an optional `parameters.strict` boolean.
+- `GET /api/websites/:websiteId/funnels/stats`: Accepts an optional `strict` query parameter (`true` or `false`).
+
+**API: Event data**
+
+- `GET /api/websites/:websiteId/event-data/values`: Each value now includes `grandTotal`, the total across all values of the property before the top-100 limit, so you can compute each value's real share.
+
+**API: Websites**
+
+- `POST /api/websites` and `POST /api/websites/:websiteId`: `domain` now accepts single-label hostnames, such as `intranet`.
+
 ## October 23, 2026
 
 **Integrations**
