@@ -205,6 +205,10 @@ HOSTNAME = "my.hostname.com"
 PORT = 3000
 ```
 
+The Docker image binds to `0.0.0.0` by default. Since v3.6.0, it respects a `HOSTNAME` you set on the container. For
+example, set `HOSTNAME=::` to listen on both IPv4 and IPv6 in a dual-stack network. If `HOSTNAME` is empty or matches the
+container's own hostname, as some runtimes like Podman set it, the image falls back to `0.0.0.0`.
+
 ### IGNORE_ASN
 
 <Badge>v3.6.0</Badge>
