@@ -5,6 +5,24 @@ description: Notable changes to Umami Cloud and the Umami Cloud API, including n
 
 This page documents notable changes made to **Umami Cloud (cloud.umami.is)** and **API (api.umami.is)**.
 
+## December 4, 2026
+
+**Billing**
+
+- Added [add-ons](/docs/cloud/subscription#add-ons) for monthly Pro plans. Add 20 websites or 10 team members for $10 per month under **Settings** → **Billing**.
+
+**Teams**
+
+- Teams on the Pro plan are now limited to 10 members, including the owner. Teams that already have more keep their members, but can't add new ones.
+
+**API: Teams**
+
+- `POST /api/teams/join`, `POST /api/teams/:teamId/users`: Returns `401 Unauthorized` with the message `Team member limit reached.` when the team is at its member limit.
+
+**API: Websites**
+
+- `POST /api/websites/:websiteId/transfer`: Returns `401 Unauthorized` with the message `Website limit reached.` when the account or team receiving the website is at its website limit.
+
 ## December 1, 2026
 
 **Funnels**
