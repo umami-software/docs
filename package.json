@@ -9,7 +9,8 @@
     "preview": "shiso preview --outDir dist/client",
     "check": "shiso check",
     "lint": "biome lint .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "screenshots": "node scripts/screenshots/capture.mjs"
   },
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx,json,css}": [
@@ -26,6 +27,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "lint-staged": "^16.4.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.5"
   }
