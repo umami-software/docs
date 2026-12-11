@@ -232,14 +232,8 @@ const editFirstRow = async page => {
 
 // Board design controls are icon buttons: the last + adds a row, and each empty column has one.
 const plusButtons = page => page.locator('button:has(svg.lucide-plus)');
-// Rows are the panels of the outermost panel group; the add-row button sits in a panel of
-// its own after them, so it is left out.
-const boardRows = page =>
-  page
-    .locator('[data-group]')
-    .first()
-    .locator(':scope > [data-panel]')
-    .filter({ has: page.locator('[data-group]') });
+// Each row is its control bar above a panel group of columns, so a row is the group's parent.
+const boardRows = page => page.locator('[data-group]').locator('xpath=..');
 
 // The header has two "admin" buttons: the account menu, then the team switcher.
 const teamSwitcher = page => page.getByRole('button', { name: 'admin' }).nth(1);
@@ -860,8 +854,8 @@ export const shots = [
   {
     name: 'board-design',
     path: '/boards/{board}/design',
-    // The first row hovered, which shows its component and row controls.
-    setup: page => boardRows(page).first().hover(),
+    // The first row's column hovered, which shows its component controls under the row's bar.
+    setup: page => boardRows(page).first().locator('[data-panel]').first().hover(),
     target: page => [
       page.getByRole('heading', { name: 'Demo SaaS overview' }),
       button(page, 'Save'),
@@ -871,22 +865,13 @@ export const shots = [
   {
     name: 'board-add-row',
     path: '/boards/{board}/design',
-    // A new row, split into two columns, with the Add column tooltip showing, and the
-    // add-row button below it.
+    // A new row, split into two empty columns, and the Add row button below it.
     setup: async page => {
-      await plusButtons(page).last().click();
-      const row = boardRows(page).last();
-      await row.hover();
-      // The row's controls come after its columns, so their + is the row's last.
-      await plusButtons(row).last().click();
-      // The click closes the tooltip: leave the button and come back to show it again.
-      await row.hover();
-      await plusButtons(row).last().hover();
+      await click('Add row')(page);
+      await button(boardRows(page).last(), 'Add column').click();
+      await page.mouse.move(0, 0);
     },
-    // Tall enough to hold the whole board, so the crop doesn't scroll the button from under
-    // the mouse and close its tooltip.
-    height: 2400,
-    target: page => [boardRows(page).last(), plusButtons(page).last()],
+    target: page => [boardRows(page).last(), button(page, 'Add row')],
   },
   {
     name: 'board-component',
