@@ -586,6 +586,10 @@
                 "title": "Running on Nodion"
               },
               {
+                "page": "guides/running-on-noderings",
+                "title": "Running on NodeRings"
+              },
+              {
                 "page": "guides/running-on-northflank",
                 "title": "Running on Northflank"
               },
