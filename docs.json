@@ -598,6 +598,10 @@
                 "title": "Running on Railway"
               },
               {
+                "page": "guides/running-on-selfhost-dev",
+                "title": "Running on Selfhost.dev"
+              },
+              {
                 "page": "guides/running-on-sevalla",
                 "title": "Running on Sevalla"
               },
