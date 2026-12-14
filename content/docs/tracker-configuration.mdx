@@ -117,8 +117,9 @@ an internal user ID or a hash rather than an email address. It has a 50-characte
 A value mixed into the server's session salt. Visitors with different salts get different session IDs, so changing
 the value starts new sessions. For example, a salt of `2026-10-30` that you change every day rotates sessions daily.
 
-The salt is only used when the server sets [`ENABLE_CLIENT_SALT`](/docs/environment-variables#enable_client_salt).
-It adds to the server salt and never replaces it, so it can split sessions further but cannot merge them.
+Umami Cloud accepts client salts. On a self-hosted instance, the salt is only used when the server sets
+[`ENABLE_CLIENT_SALT`](/docs/environment-variables#enable_client_salt). It adds to the server salt and never replaces
+it, so it can split sessions further but cannot merge them.
 
 ```html
 <script
@@ -135,8 +136,8 @@ It adds to the server salt and never replaces it, so it can split sessions furth
 
 Generates the salt from the current UTC time instead of a fixed value. Accepts `hourly`, `daily`, `weekly`, or
 `monthly`. Weeks start on Sunday. The salt is recalculated for every request, so a page that stays open still rotates.
-This setting is ignored when `data-salt` is set, and like `data-salt` it requires
-[`ENABLE_CLIENT_SALT`](/docs/environment-variables#enable_client_salt) on the server.
+This setting is ignored when `data-salt` is set. Like `data-salt`, it works on Umami Cloud and requires
+[`ENABLE_CLIENT_SALT`](/docs/environment-variables#enable_client_salt) on a self-hosted server.
 
 ```html
 <script

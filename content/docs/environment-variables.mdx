@@ -136,7 +136,7 @@ DISABLE_UPDATES = 1
 Accepts a session salt sent by the tracker with [`data-salt`](/docs/tracker-configuration#data-salt) or
 [`data-salt-rotation`](/docs/tracker-configuration#data-salt-rotation). The client salt is mixed into the server salt
 set by [`SALT_ROTATION`](#salt_rotation) rather than replacing it, so it can only split sessions further. Without this
-variable, client salts are ignored.
+variable, client salts are ignored. Umami Cloud already accepts client salts.
 
 ```
 ENABLE_CLIENT_SALT = 1
