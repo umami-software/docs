@@ -1,0 +1,44 @@
+---
+title: Running on Control Plane
+description: Install Umami with the Control Plane Helm template, which runs the official Umami image with a bundled PostgreSQL database.
+---
+
+[Control Plane](https://controlplane.com) runs container workloads in the cloud locations you choose. Its [Umami template](https://docs.controlplane.com/template-catalog/templates/umami?utm_source=docs.umami.is&utm_medium=docs&utm_campaign=upstream-umami) is a Helm chart that runs the official Umami image with a bundled PostgreSQL database.
+
+## Deploy Umami
+
+[![Deploy on Control Plane](https://docs.controlplane.com/images/deploy-on-controlplane.svg)](https://docs.controlplane.com/template-catalog/templates/umami?utm_source=docs.umami.is&utm_medium=docs&utm_campaign=upstream-umami)
+
+You need the [Control Plane CLI](https://docs.controlplane.com/cli-reference/installation) and a [GVC](https://docs.controlplane.com/reference/gvc) to install into.
+
+### 1. Create the secrets
+
+The template reads `APP_SECRET`, the database credentials and your admin login from three secrets:
+
+```shell
+printf '%s' "$(openssl rand -base64 32)" | cpln secret create-opaque --name my-umami-app-secret --encoding plain -f -
+
+cpln secret create-dictionary --name my-umami-db-credentials \
+  --entry username=umami \
+  --entry password="$(openssl rand -hex 24)" \
+  --entry database=umami
+
+cpln secret create-dictionary --name my-umami-admin \
+  --entry username=YOUR_NAME \
+  --entry password="$(openssl rand -hex 16)"
+```
+
+### 2. Install the template
+
+```shell
+cpln helm install umami oci://ghcr.io/controlplane-com/templates/umami --gvc GVC_NAME
+```
+
+Before Umami serves, it replaces the default **admin** / **umami** login with the one in `my-umami-admin`. The dashboard and tracking endpoint are public at the `*.cpln.app` address in the `status.canonicalEndpoint` field of `cpln workload get umami-umami --gvc GVC_NAME -o yaml`. Sign in there and [add a website](/docs/add-a-website).
+
+<Callout title="Notes">
+
+- Uninstalling the release deletes the database volume and all analytics data.
+- Backups, high availability and the other settings are in the [template documentation](https://docs.controlplane.com/template-catalog/templates/umami?utm_source=docs.umami.is&utm_medium=docs&utm_campaign=upstream-umami).
+
+</Callout>
