@@ -555,6 +555,32 @@
         },
         "type": "object"
       },
+      "UserConfig": {
+        "additionalProperties": {},
+        "description": "Saved settings keyed by setting type.",
+        "propertyNames": {
+          "description": "Setting type, such as locale, timezone or date-range.",
+          "enum": [
+            "locale",
+            "timezone",
+            "date-range",
+            "time-format",
+            "theme",
+            "base-color",
+            "accent-color",
+            "currency",
+            "chart-type",
+            "conversion-chart-type",
+            "dashboard",
+            "last-team",
+            "version-check",
+            "datagrid-display-mode",
+            "replays-tab"
+          ],
+          "type": "string"
+        },
+        "type": "object"
+      },
       "Website": {
         "additionalProperties": false,
         "properties": {
@@ -1175,6 +1201,135 @@
         ],
         "type": "object"
       },
+      "WebsiteStatsSeries": {
+        "additionalProperties": false,
+        "properties": {
+          "compare": {
+            "additionalProperties": false,
+            "description": "Present when `compare` was requested.",
+            "properties": {
+              "endDate": {
+                "description": "End of the date range as an ISO 8601 date or date-time.",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "type": "string"
+              },
+              "series": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bounces": {
+                      "description": "Number of visits with only one pageview.",
+                      "type": "number"
+                    },
+                    "pageviews": {
+                      "description": "Pageview counts for the selected period.",
+                      "type": "number"
+                    },
+                    "totaltime": {
+                      "description": "Total visit duration in seconds.",
+                      "type": "number"
+                    },
+                    "visitors": {
+                      "description": "Unique visitor counts for the selected period.",
+                      "type": "number"
+                    },
+                    "visits": {
+                      "description": "Visit counts for the selected period.",
+                      "type": "number"
+                    },
+                    "x": {
+                      "description": "Bucket start (ISO date/time).",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pageviews",
+                    "visitors",
+                    "visits",
+                    "bounces",
+                    "totaltime",
+                    "x"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "startDate": {
+                "description": "Start of the date range as an ISO 8601 date or date-time.",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "series",
+              "startDate",
+              "endDate"
+            ],
+            "type": "object"
+          },
+          "endDate": {
+            "description": "End of the date range as an ISO 8601 date or date-time.",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string"
+          },
+          "series": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "bounces": {
+                  "description": "Number of visits with only one pageview.",
+                  "type": "number"
+                },
+                "pageviews": {
+                  "description": "Pageview counts for the selected period.",
+                  "type": "number"
+                },
+                "totaltime": {
+                  "description": "Total visit duration in seconds.",
+                  "type": "number"
+                },
+                "visitors": {
+                  "description": "Unique visitor counts for the selected period.",
+                  "type": "number"
+                },
+                "visits": {
+                  "description": "Visit counts for the selected period.",
+                  "type": "number"
+                },
+                "x": {
+                  "description": "Bucket start (ISO date/time).",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pageviews",
+                "visitors",
+                "visits",
+                "bounces",
+                "totaltime",
+                "x"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "startDate": {
+            "description": "Start of the date range as an ISO 8601 date or date-time.",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "series",
+          "startDate",
+          "endDate"
+        ],
+        "type": "object"
+      },
       "WebsiteStatsValues": {
         "additionalProperties": false,
         "properties": {
@@ -1261,7 +1416,7 @@
       "name": "MIT"
     },
     "title": "Umami API",
-    "version": "3.5.0"
+    "version": "3.5.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2400,6 +2555,157 @@
         "x-umami-audience": "internal",
         "x-umami-contract": "explicit",
         "x-umami-source": "src/app/api/admin/2fa/global/contract.generated.ts"
+      }
+    },
+    "/api/admin/installation": {
+      "get": {
+        "description": "Returns inventory totals by default or event and session table row counts when section is records. Requires a self-hosted administrator session or a signed-in user session when ENABLE_SETTINGS is enabled.",
+        "operationId": "getInstallation",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "section",
+            "schema": {
+              "enum": [
+                "inventory",
+                "records"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "teams": {
+                          "description": "Number of teams in the installation.",
+                          "type": "number"
+                        },
+                        "users": {
+                          "type": "number"
+                        },
+                        "websites": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "users",
+                        "teams",
+                        "websites"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "sessions": {
+                          "description": "Number of rows in the PostgreSQL session table.",
+                          "type": "number"
+                        },
+                        "websiteEvents": {
+                          "description": "Number of rows in the website_event table.",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "websiteEvents",
+                        "sessions"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Installation totals for the requested section."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "forbidden",
+                    "message": "Forbidden.",
+                    "status": 403
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "not-found",
+                    "message": "Not found.",
+                    "status": 404
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get installation totals",
+        "tags": [
+          "Administration"
+        ],
+        "x-umami-audience": "internal",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/admin/installation/contract.ts"
       }
     },
     "/api/admin/teams": {
@@ -8604,6 +8910,150 @@
         "x-umami-audience": "public",
         "x-umami-contract": "explicit",
         "x-umami-source": "src/app/api/me/api-keys/[keyId]/contract.generated.ts"
+      }
+    },
+    "/api/me/config": {
+      "get": {
+        "description": "Returns the current user's saved settings, such as locale, timezone and default date range, keyed by setting type.",
+        "operationId": "getMyConfig",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserConfig"
+                }
+              }
+            },
+            "description": "The current user's saved settings."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get my settings",
+        "tags": [
+          "Account"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/me/config/contract.ts"
+      },
+      "post": {
+        "description": "Saves one or more settings for the current user, keyed by setting type. A null value removes the setting so its default applies. Returns all saved settings.",
+        "operationId": "updateMyConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "description": "Any JSON value. Null removes the setting so its default applies."
+                },
+                "description": "Settings to save, keyed by setting type.",
+                "propertyNames": {
+                  "description": "Setting type, such as locale, timezone or date-range.",
+                  "enum": [
+                    "locale",
+                    "timezone",
+                    "date-range",
+                    "time-format",
+                    "theme",
+                    "base-color",
+                    "accent-color",
+                    "currency",
+                    "chart-type",
+                    "conversion-chart-type",
+                    "dashboard",
+                    "last-team",
+                    "version-check",
+                    "datagrid-display-mode",
+                    "replays-tab"
+                  ],
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserConfig"
+                }
+              }
+            },
+            "description": "The current user's saved settings."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update my settings",
+        "tags": [
+          "Account"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/me/config/contract.ts"
       }
     },
     "/api/me/password": {
@@ -15941,6 +16391,9 @@
                           "description": "Boards associated with the user.",
                           "type": "number"
                         },
+                        "configs": {
+                          "type": "number"
+                        },
                         "createdBy": {
                           "description": "ID of the user who created the resource.",
                           "type": "number"
@@ -15989,7 +16442,8 @@
                         "twoFactorBackupCodes",
                         "twoFactorOtpUseds",
                         "twoFactorRateLimit",
-                        "apiKeys"
+                        "apiKeys",
+                        "configs"
                       ],
                       "type": "object"
                     },
@@ -16148,6 +16602,98 @@
                           "type",
                           "description",
                           "parameters"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "configs": {
+                      "items": {
+                        "properties": {
+                          "createdAt": {
+                            "description": "Date and time the record was created.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "data": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "const": false
+                              },
+                              {
+                                "const": true
+                              },
+                              {
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "const": false
+                                    },
+                                    {
+                                      "const": true
+                                    },
+                                    {},
+                                    {
+                                      "properties": {
+                                        "length": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "length"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "properties": {},
+                                "type": "object"
+                              },
+                              {
+                                "properties": {
+                                  "length": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "length"
+                                ],
+                                "type": "object"
+                              }
+                            ],
+                            "description": "Data returned by the operation."
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "description": "Date and time the record was last updated.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "ID of the associated user.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "createdAt",
+                          "updatedAt",
+                          "type",
+                          "data"
                         ],
                         "type": "object"
                       },
@@ -16863,6 +17409,7 @@
                     "twoFactorBackupCodes",
                     "twoFactorOtpUseds",
                     "apiKeys",
+                    "configs",
                     "_count"
                   ],
                   "type": "object"
@@ -17684,7 +18231,7 @@
             "name": "page",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -17694,7 +18241,7 @@
             "name": "pageSize",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -17704,7 +18251,7 @@
             "name": "maxResults",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -19178,7 +19725,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -19733,7 +20280,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -27221,7 +27768,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -27251,7 +27798,7 @@
             "name": "page",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -27261,7 +27808,7 @@
             "name": "pageSize",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -27271,7 +27818,7 @@
             "name": "maxResults",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -28178,15 +28725,18 @@
     },
     "/api/websites/{websiteId}/export": {
       "get": {
-        "description": "Returns a base64-encoded ZIP archive containing CSV exports of events, pages, referrers, browsers, operating systems, devices, and countries.",
+        "description": "Returns a base64-encoded ZIP archive containing CSV exports of events, pages, referrers, browsers, operating systems, devices, and countries. Each CSV contains the top 500 rows by default; set limit to return up to 10,000.",
         "operationId": "exportWebsite",
         "parameters": [
           {
-            "description": "ID of the website.",
+            "description": "Website ID.",
             "in": "path",
             "name": "websiteId",
             "required": true,
             "schema": {
+              "description": "Website ID.",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
               "type": "string"
             }
           },
@@ -28194,7 +28744,6 @@
             "description": "Start of the date range as a Unix timestamp in milliseconds.",
             "in": "query",
             "name": "startAt",
-            "required": false,
             "schema": {
               "type": "number"
             }
@@ -28203,7 +28752,6 @@
             "description": "End of the date range as a Unix timestamp in milliseconds.",
             "in": "query",
             "name": "endAt",
-            "required": false,
             "schema": {
               "type": "number"
             }
@@ -28212,9 +28760,7 @@
             "description": "Start of the date range as an ISO 8601 date or date-time.",
             "in": "query",
             "name": "startDate",
-            "required": false,
             "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -28222,9 +28768,7 @@
             "description": "End of the date range as an ISO 8601 date or date-time.",
             "in": "query",
             "name": "endDate",
-            "required": false,
             "schema": {
-              "format": "date-time",
               "type": "string"
             }
           },
@@ -28232,7 +28776,6 @@
             "description": "IANA time zone used to interpret dates and group results, for example America/New_York.",
             "in": "query",
             "name": "timezone",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -28241,7 +28784,6 @@
             "description": "Time interval used to group results: minute, hour, day, month, or year.",
             "in": "query",
             "name": "unit",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -28250,7 +28792,6 @@
             "description": "Comparison period: prev for the previous period or yoy for the same period last year.",
             "in": "query",
             "name": "compare",
-            "required": false,
             "schema": {
               "enum": [
                 "prev",
@@ -28260,32 +28801,38 @@
             }
           },
           {
-            "description": "Page number, starting at 1.",
+            "description": "Relative date range, for example 7d or 30day, used instead of an explicit startAt/endAt range.",
             "in": "query",
-            "name": "page",
-            "required": false,
+            "name": "period",
             "schema": {
-              "minimum": 1,
-              "type": "integer"
+              "enum": [
+                "today",
+                "24h",
+                "7d",
+                "30d",
+                "0day",
+                "24hour",
+                "0week",
+                "7day",
+                "0month",
+                "30day",
+                "90day",
+                "0year",
+                "6month",
+                "12month"
+              ],
+              "type": "string"
             }
           },
           {
-            "description": "Number of results per page.",
+            "description": "Maximum number of rows in each CSV, up to 10,000.",
             "in": "query",
-            "name": "pageSize",
-            "required": false,
+            "name": "limit",
             "schema": {
-              "minimum": 1,
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Maximum number of results to include.",
-            "in": "query",
-            "name": "maxResults",
-            "required": false,
-            "schema": {
-              "minimum": 1,
+              "default": 500,
+              "description": "Maximum number of rows in each CSV, up to 10,000.",
+              "exclusiveMinimum": 0,
+              "maximum": 10000,
               "type": "integer"
             }
           }
@@ -28295,8 +28842,10 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": false,
                   "properties": {
                     "zip": {
+                      "description": "Base64-encoded ZIP archive.",
                       "type": "string"
                     }
                   },
@@ -28307,7 +28856,7 @@
                 }
               }
             },
-            "description": "The operation completed successfully."
+            "description": "The exported ZIP archive."
           },
           "400": {
             "content": {
@@ -28342,23 +28891,11 @@
               }
             },
             "description": "Unauthorized."
-          },
-          "function toString() { [native code] }": {
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            },
-            "description": "Successful response. The response shape is inferred as free-form because the handler does not expose a reusable response schema."
           }
         },
         "security": [
           {
             "bearerAuth": []
-          },
-          {
-            "shareContext": [],
-            "shareToken": []
           }
         ],
         "summary": "Export website analytics",
@@ -28367,7 +28904,7 @@
         ],
         "x-umami-audience": "public",
         "x-umami-contract": "explicit",
-        "x-umami-source": "src/app/api/websites/[websiteId]/export/contract.generated.ts"
+        "x-umami-source": "src/app/api/websites/[websiteId]/export/contract.ts"
       }
     },
     "/api/websites/{websiteId}/funnels": {
@@ -28392,7 +28929,7 @@
             "name": "page",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -28402,7 +28939,7 @@
             "name": "pageSize",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -28412,7 +28949,7 @@
             "name": "maxResults",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -28733,6 +29270,10 @@
                                   },
                                   "property": {
                                     "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "const": "field",
                                     "type": "string"
                                   },
                                   "value": {
@@ -29163,6 +29704,10 @@
                                     "minLength": 1,
                                     "type": "string"
                                   },
+                                  "source": {
+                                    "const": "field",
+                                    "type": "string"
+                                  },
                                   "value": {
                                     "type": "string"
                                   }
@@ -29520,7 +30065,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -29591,7 +30136,16 @@
                 "device",
                 "browser",
                 "os",
-                "country"
+                "screen",
+                "language",
+                "country",
+                "region",
+                "city",
+                "referrer",
+                "hostname",
+                "utmSource",
+                "utmMedium",
+                "utmCampaign"
               ],
               "type": "string"
             }
@@ -29911,7 +30465,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -30287,7 +30841,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -30371,6 +30925,12 @@
                               "type": "string"
                             },
                             "property": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "enum": [
+                                "field"
+                              ],
                               "type": "string"
                             },
                             "value": {
@@ -30702,7 +31262,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -30866,6 +31426,651 @@
         "x-umami-audience": "public",
         "x-umami-contract": "explicit",
         "x-umami-source": "src/app/api/websites/[websiteId]/funnels/[funnelId]/times/contract.ts"
+      }
+    },
+    "/api/websites/{websiteId}/funnels/overview": {
+      "get": {
+        "operationId": "getWebsiteFunnelsOverview",
+        "parameters": [
+          {
+            "description": "ID of the website.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL path.",
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by referring URL.",
+            "in": "query",
+            "name": "referrer",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page title.",
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL query string.",
+            "in": "query",
+            "name": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Operating system used by the visitor.",
+            "in": "query",
+            "name": "os",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser used by the visitor.",
+            "in": "query",
+            "name": "browser",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Device category used by the visitor.",
+            "in": "query",
+            "name": "device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Country code of the visitor.",
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Region or subdivision of the visitor.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "City of the visitor.",
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tag attached to the tracked activity.",
+            "in": "query",
+            "name": "tag",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Hostname on which the activity occurred.",
+            "in": "query",
+            "name": "hostname",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Custom identifier assigned to the visitor.",
+            "in": "query",
+            "name": "distinctId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Preferred language reported by the visitor browser.",
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by custom event name.",
+            "in": "query",
+            "name": "event",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign source.",
+            "in": "query",
+            "name": "utmSource",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign medium.",
+            "in": "query",
+            "name": "utmMedium",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign name.",
+            "in": "query",
+            "name": "utmCampaign",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign content.",
+            "in": "query",
+            "name": "utmContent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign search term.",
+            "in": "query",
+            "name": "utmTerm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved segment used to filter results.",
+            "in": "query",
+            "name": "segment",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved cohort used to filter visitors.",
+            "in": "query",
+            "name": "cohort",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Event type: 1 for a pageview or 2 for a custom event.",
+            "in": "query",
+            "name": "eventType",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Set a non-empty value to exclude visits with only one pageview.",
+            "in": "query",
+            "name": "excludeBounce",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Whether records must match all filters or any filter.",
+            "in": "query",
+            "name": "match",
+            "schema": {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "startAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "End of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "endAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "IANA time zone used to interpret dates and group results, for example America/New_York.",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Time interval used to group results: minute, hour, day, month, or year.",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number, starting at 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of results per page.",
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of results to include.",
+            "in": "query",
+            "name": "maxResults",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Search text used to filter results.",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "count": {
+                      "description": "Number of matching records.",
+                      "type": "number"
+                    },
+                    "data": {
+                      "description": "Data returned by the operation.",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "createdAt": {
+                            "description": "Date and time the record was created.",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                            "type": "string"
+                          },
+                          "description": {
+                            "description": "Description of the resource.",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Unique identifier of the resource.",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "parameters": {
+                            "additionalProperties": false,
+                            "description": "Configuration parameters for the resource.",
+                            "properties": {
+                              "steps": {
+                                "items": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "filters": {
+                                      "description": "Filters applied to the analytics data.",
+                                      "items": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "operator": {
+                                            "type": "string"
+                                          },
+                                          "property": {
+                                            "type": "string"
+                                          },
+                                          "source": {
+                                            "const": "field",
+                                            "type": "string"
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "property",
+                                          "operator",
+                                          "value"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "value"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "strict": {
+                                "type": "boolean"
+                              },
+                              "window": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "window",
+                              "steps"
+                            ],
+                            "type": "object"
+                          },
+                          "stats": {
+                            "anyOf": [
+                              {
+                                "items": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "dropoff": {
+                                      "type": "number"
+                                    },
+                                    "dropped": {
+                                      "type": "number"
+                                    },
+                                    "filters": {
+                                      "description": "Filters applied to the analytics data.",
+                                      "items": {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "operator": {
+                                            "type": "string"
+                                          },
+                                          "property": {
+                                            "type": "string"
+                                          },
+                                          "source": {
+                                            "const": "field",
+                                            "type": "string"
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "property",
+                                          "operator",
+                                          "value"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "previous": {
+                                      "type": "number"
+                                    },
+                                    "remaining": {
+                                      "type": "number"
+                                    },
+                                    "type": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    },
+                                    "visitors": {
+                                      "description": "Unique visitor counts for the selected period.",
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "value",
+                                    "visitors",
+                                    "previous",
+                                    "dropped",
+                                    "dropoff",
+                                    "remaining"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "times": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "steps": {
+                                    "items": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  },
+                                  "total": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "total",
+                                  "steps"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "description": "Date and time the record was last updated.",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "ID of the associated user.",
+                            "type": "string"
+                          },
+                          "websiteId": {
+                            "description": "ID of the website.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "userId",
+                          "websiteId",
+                          "type",
+                          "name",
+                          "description",
+                          "parameters",
+                          "createdAt",
+                          "updatedAt",
+                          "stats",
+                          "times"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "orderBy": {
+                      "description": "Field to sort the results by.",
+                      "type": "string"
+                    },
+                    "page": {
+                      "description": "Page number, starting at 1.",
+                      "type": "number"
+                    },
+                    "pageSize": {
+                      "description": "Number of results per page.",
+                      "type": "number"
+                    },
+                    "search": {
+                      "description": "Search text used to filter results.",
+                      "type": "string"
+                    },
+                    "sortDescending": {
+                      "description": "Whether to sort results in descending order.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "count",
+                    "page",
+                    "pageSize"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The operation completed successfully."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "not-found",
+                    "message": "Not found.",
+                    "status": 404
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "shareContext": [],
+            "shareToken": []
+          }
+        ],
+        "summary": "Get website funnels with stats",
+        "tags": [
+          "Websites"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/funnels/overview/contract.ts"
       }
     },
     "/api/websites/{websiteId}/funnels/stats": {
@@ -31070,7 +32275,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -31178,6 +32383,12 @@
                               "type": "string"
                             },
                             "property": {
+                              "type": "string"
+                            },
+                            "source": {
+                              "enum": [
+                                "field"
+                              ],
                               "type": "string"
                             },
                             "value": {
@@ -31319,7 +32530,7 @@
             "name": "page",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -31329,7 +32540,7 @@
             "name": "pageSize",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -31339,7 +32550,7 @@
             "name": "maxResults",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -32345,7 +33556,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -32416,7 +33627,16 @@
                 "device",
                 "browser",
                 "os",
-                "country"
+                "screen",
+                "language",
+                "country",
+                "region",
+                "city",
+                "referrer",
+                "hostname",
+                "utmSource",
+                "utmMedium",
+                "utmCampaign"
               ],
               "type": "string"
             }
@@ -32737,7 +33957,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -33113,7 +34333,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -33481,7 +34701,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -33640,6 +34860,509 @@
         "x-umami-audience": "public",
         "x-umami-contract": "explicit",
         "x-umami-source": "src/app/api/websites/[websiteId]/goals/[goalId]/summary/contract.ts"
+      }
+    },
+    "/api/websites/{websiteId}/goals/overview": {
+      "get": {
+        "operationId": "getWebsiteGoalsOverview",
+        "parameters": [
+          {
+            "description": "ID of the website.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL path.",
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by referring URL.",
+            "in": "query",
+            "name": "referrer",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page title.",
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL query string.",
+            "in": "query",
+            "name": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Operating system used by the visitor.",
+            "in": "query",
+            "name": "os",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser used by the visitor.",
+            "in": "query",
+            "name": "browser",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Device category used by the visitor.",
+            "in": "query",
+            "name": "device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Country code of the visitor.",
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Region or subdivision of the visitor.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "City of the visitor.",
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tag attached to the tracked activity.",
+            "in": "query",
+            "name": "tag",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Hostname on which the activity occurred.",
+            "in": "query",
+            "name": "hostname",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Custom identifier assigned to the visitor.",
+            "in": "query",
+            "name": "distinctId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Preferred language reported by the visitor browser.",
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by custom event name.",
+            "in": "query",
+            "name": "event",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign source.",
+            "in": "query",
+            "name": "utmSource",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign medium.",
+            "in": "query",
+            "name": "utmMedium",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign name.",
+            "in": "query",
+            "name": "utmCampaign",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign content.",
+            "in": "query",
+            "name": "utmContent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign search term.",
+            "in": "query",
+            "name": "utmTerm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved segment used to filter results.",
+            "in": "query",
+            "name": "segment",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved cohort used to filter visitors.",
+            "in": "query",
+            "name": "cohort",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Event type: 1 for a pageview or 2 for a custom event.",
+            "in": "query",
+            "name": "eventType",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Set a non-empty value to exclude visits with only one pageview.",
+            "in": "query",
+            "name": "excludeBounce",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Whether records must match all filters or any filter.",
+            "in": "query",
+            "name": "match",
+            "schema": {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "startAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "End of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "endAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "IANA time zone used to interpret dates and group results, for example America/New_York.",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Time interval used to group results: minute, hour, day, month, or year.",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number, starting at 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of results per page.",
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of results to include.",
+            "in": "query",
+            "name": "maxResults",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Search text used to filter results.",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "count": {
+                      "description": "Number of matching records.",
+                      "type": "number"
+                    },
+                    "data": {
+                      "description": "Data returned by the operation.",
+                      "items": {
+                        "properties": {
+                          "createdAt": {
+                            "description": "Date and time the record was created.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "description": {
+                            "description": "Description of the resource.",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Unique identifier of the resource.",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "parameters": {
+                            "description": "Configuration parameters for the resource.",
+                            "properties": {
+                              "type": {
+                                "type": "string"
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "stats": {
+                            "anyOf": [
+                              {
+                                "properties": {
+                                  "num": {
+                                    "type": "number"
+                                  },
+                                  "total": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "num",
+                                  "total"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "description": "Date and time the record was last updated.",
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "ID of the associated user.",
+                            "type": "string"
+                          },
+                          "websiteId": {
+                            "description": "ID of the website.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "userId",
+                          "websiteId",
+                          "type",
+                          "name",
+                          "description",
+                          "parameters",
+                          "createdAt",
+                          "updatedAt",
+                          "stats"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "orderBy": {
+                      "description": "Field to sort the results by.",
+                      "type": "string"
+                    },
+                    "page": {
+                      "description": "Page number, starting at 1.",
+                      "type": "number"
+                    },
+                    "pageSize": {
+                      "description": "Number of results per page.",
+                      "type": "number"
+                    },
+                    "search": {
+                      "description": "Search text used to filter results.",
+                      "type": "string"
+                    },
+                    "sortDescending": {
+                      "description": "Whether to sort results in descending order.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "count",
+                    "page",
+                    "pageSize"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The operation completed successfully."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "not-found",
+                    "message": "Not found.",
+                    "status": 404
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "shareContext": [],
+            "shareToken": []
+          }
+        ],
+        "summary": "Get website goals with stats",
+        "tags": [
+          "Websites"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/goals/overview/contract.ts"
       }
     },
     "/api/websites/{websiteId}/goals/stats": {
@@ -33844,7 +35567,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -34223,7 +35946,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -34792,7 +36515,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -35300,7 +37023,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -36129,7 +37852,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -36420,7 +38143,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -36812,7 +38535,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -37227,7 +38950,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -37298,6 +39021,10 @@
                   "properties": {
                     "cls": {
                       "properties": {
+                        "count": {
+                          "description": "Number of matching records.",
+                          "type": "number"
+                        },
                         "p50": {
                           "type": "number"
                         },
@@ -37311,7 +39038,8 @@
                       "required": [
                         "p50",
                         "p75",
-                        "p95"
+                        "p95",
+                        "count"
                       ],
                       "type": "object"
                     },
@@ -37321,6 +39049,10 @@
                     },
                     "fcp": {
                       "properties": {
+                        "count": {
+                          "description": "Number of matching records.",
+                          "type": "number"
+                        },
                         "p50": {
                           "type": "number"
                         },
@@ -37334,12 +39066,17 @@
                       "required": [
                         "p50",
                         "p75",
-                        "p95"
+                        "p95",
+                        "count"
                       ],
                       "type": "object"
                     },
                     "inp": {
                       "properties": {
+                        "count": {
+                          "description": "Number of matching records.",
+                          "type": "number"
+                        },
                         "p50": {
                           "type": "number"
                         },
@@ -37353,12 +39090,17 @@
                       "required": [
                         "p50",
                         "p75",
-                        "p95"
+                        "p95",
+                        "count"
                       ],
                       "type": "object"
                     },
                     "lcp": {
                       "properties": {
+                        "count": {
+                          "description": "Number of matching records.",
+                          "type": "number"
+                        },
                         "p50": {
                           "type": "number"
                         },
@@ -37372,12 +39114,17 @@
                       "required": [
                         "p50",
                         "p75",
-                        "p95"
+                        "p95",
+                        "count"
                       ],
                       "type": "object"
                     },
                     "ttfb": {
                       "properties": {
+                        "count": {
+                          "description": "Number of matching records.",
+                          "type": "number"
+                        },
                         "p50": {
                           "type": "number"
                         },
@@ -37391,7 +39138,8 @@
                       "required": [
                         "p50",
                         "p75",
-                        "p95"
+                        "p95",
+                        "count"
                       ],
                       "type": "object"
                     }
@@ -38933,7 +40681,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -45944,7 +47692,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -45974,7 +47722,7 @@
             "name": "page",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -45984,7 +47732,7 @@
             "name": "pageSize",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -45994,7 +47742,7 @@
             "name": "maxResults",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -47446,7 +49194,7 @@
     },
     "/api/websites/{websiteId}/sessions/weekly": {
       "get": {
-        "description": "Returns distinct visitor counts grouped by day of the week and hour in the selected timezone and date range.",
+        "description": "Returns visitor or view counts grouped by day of the week and hour in the selected timezone and date range.",
         "operationId": "getWebsiteSessionsWeekly",
         "parameters": [
           {
@@ -47482,6 +49230,19 @@
             "name": "timezone",
             "required": true,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Type of resource or analytics dimension to return.",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "enum": [
+                "visitors",
+                "views"
+              ],
               "type": "string"
             }
           },
@@ -48786,7 +50547,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },
@@ -48873,6 +50634,382 @@
         "x-umami-audience": "public",
         "x-umami-contract": "explicit",
         "x-umami-source": "src/app/api/websites/[websiteId]/stats/contract.ts"
+      }
+    },
+    "/api/websites/{websiteId}/stats/series": {
+      "get": {
+        "description": "Returns pageviews, unique visitors, visits, bounces and total time on site bucketed by `unit` in the given `timezone`. When `compare` is set the comparison period is included.",
+        "operationId": "getWebsiteStatsSeries",
+        "parameters": [
+          {
+            "description": "Website ID.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "description": "Website ID.",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "startAt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "End of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "endAt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Start of the date range as an ISO 8601 date or date-time.",
+            "in": "query",
+            "name": "startDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "End of the date range as an ISO 8601 date or date-time.",
+            "in": "query",
+            "name": "endDate",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "IANA time zone used to interpret dates and group results, for example America/New_York.",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Time interval used to group results: minute, hour, day, month, or year.",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comparison period: prev for the previous period or yoy for the same period last year.",
+            "in": "query",
+            "name": "compare",
+            "schema": {
+              "enum": [
+                "prev",
+                "yoy"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Relative date range, for example 7d or 30day, used instead of an explicit startAt/endAt range.",
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "enum": [
+                "today",
+                "24h",
+                "7d",
+                "30d",
+                "0day",
+                "24hour",
+                "0week",
+                "7day",
+                "0month",
+                "30day",
+                "90day",
+                "0year",
+                "6month",
+                "12month"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL path.",
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by referring URL.",
+            "in": "query",
+            "name": "referrer",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page title.",
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL query string.",
+            "in": "query",
+            "name": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Operating system used by the visitor.",
+            "in": "query",
+            "name": "os",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser used by the visitor.",
+            "in": "query",
+            "name": "browser",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Device category used by the visitor.",
+            "in": "query",
+            "name": "device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Country code of the visitor.",
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Region or subdivision of the visitor.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "City of the visitor.",
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tag attached to the tracked activity.",
+            "in": "query",
+            "name": "tag",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Hostname on which the activity occurred.",
+            "in": "query",
+            "name": "hostname",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Custom identifier assigned to the visitor.",
+            "in": "query",
+            "name": "distinctId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Preferred language reported by the visitor browser.",
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by custom event name.",
+            "in": "query",
+            "name": "event",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign source.",
+            "in": "query",
+            "name": "utmSource",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign medium.",
+            "in": "query",
+            "name": "utmMedium",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign name.",
+            "in": "query",
+            "name": "utmCampaign",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign content.",
+            "in": "query",
+            "name": "utmContent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign search term.",
+            "in": "query",
+            "name": "utmTerm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved segment used to filter results.",
+            "in": "query",
+            "name": "segment",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved cohort used to filter visitors.",
+            "in": "query",
+            "name": "cohort",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Event type: 1 for a pageview or 2 for a custom event.",
+            "in": "query",
+            "name": "eventType",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Set a non-empty value to exclude visits with only one pageview.",
+            "in": "query",
+            "name": "excludeBounce",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Whether records must match all filters or any filter.",
+            "in": "query",
+            "name": "match",
+            "schema": {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebsiteStatsSeries"
+                }
+              }
+            },
+            "description": "Time series."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "shareContext": [],
+            "shareToken": []
+          }
+        ],
+        "summary": "Get website summary stats as a time series",
+        "tags": [
+          "Websites"
+        ],
+        "x-umami-audience": "internal",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/stats/series/contract.ts"
       }
     },
     "/api/websites/{websiteId}/transfer": {
@@ -49298,7 +51435,7 @@
             "name": "eventType",
             "schema": {
               "exclusiveMinimum": 0,
-              "maximum": 9007199254740991,
+              "maximum": 2147483647,
               "type": "integer"
             }
           },

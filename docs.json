@@ -678,6 +678,11 @@
                     "method": "GET"
                   },
                   {
+                    "page": "api-reference/get-my-config",
+                    "title": "Get my settings",
+                    "method": "GET"
+                  },
+                  {
                     "page": "api-reference/get-my-api-keys",
                     "title": "List my API keys",
                     "method": "GET"
@@ -691,6 +696,11 @@
                     "page": "api-reference/get-my-websites",
                     "title": "List my websites",
                     "method": "GET"
+                  },
+                  {
+                    "page": "api-reference/update-my-config",
+                    "title": "Update my settings",
+                    "method": "POST"
                   }
                 ]
               },
@@ -715,6 +725,11 @@
                   {
                     "page": "api-reference/get-admin-websites",
                     "title": "List all websites",
+                    "method": "GET"
+                  },
+                  {
+                    "page": "api-reference/get-installation",
+                    "title": "Get installation totals",
                     "method": "GET"
                   },
                   {
@@ -1043,6 +1058,11 @@
                     "method": "GET"
                   },
                   {
+                    "page": "api-reference/get-website-funnels-overview",
+                    "title": "Get website funnels with stats",
+                    "method": "GET"
+                  },
+                  {
                     "page": "api-reference/create-website-funnel",
                     "title": "Create website funnel",
                     "method": "POST"
@@ -1095,6 +1115,11 @@
                   {
                     "page": "api-reference/get-website-goals",
                     "title": "Get website goals",
+                    "method": "GET"
+                  },
+                  {
+                    "page": "api-reference/get-website-goals-overview",
+                    "title": "Get website goals with stats",
                     "method": "GET"
                   },
                   {
@@ -1540,6 +1565,11 @@
                   {
                     "page": "api-reference/get-website-stats",
                     "title": "Get website summary statistics",
+                    "method": "GET"
+                  },
+                  {
+                    "page": "api-reference/get-website-stats-series",
+                    "title": "Get website summary stats as a time series",
                     "method": "GET"
                   },
                   {
