@@ -562,6 +562,10 @@
                 "title": "Running on Forge"
               },
               {
+                "page": "guides/running-on-gregale",
+                "title": "Running on Gregale"
+              },
+              {
                 "page": "guides/running-on-heroku",
                 "title": "Running on Heroku"
               },
