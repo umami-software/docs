@@ -1,6 +1,6 @@
 ---
 title: Enable Share URL
-description: Generate a public Share URL for a website in Umami and choose which traffic, behavior, and growth views are visible to others.
+description: Generate a public Share URL for a website in Umami and choose which traffic, behavior, growth, and monitoring views are visible to others.
 ---
 
 *Available since v1.0.0*
@@ -20,7 +20,6 @@ High-level metrics and real-time views that show who your visitors are and how t
 - Overview
 - Events
 - Sessions
-- Realtime
 - Compare
 - Breakdown
 
@@ -41,6 +40,13 @@ Metrics focused on campaigns, revenue, and attribution performance.
 - Revenue
 - Attribution
 
+### Monitoring
+
+Live activity and site performance.
+
+- Realtime
+- Performance
+
 ## Add a Share URL
 
 Log in to Umami and click on **Websites** in the sidebar.
@@ -51,13 +57,20 @@ Click on the **Edit** button for the website you want to edit.
 
 ![image](/images/docs/website-edit.png)
 
-Navigate to the **Share URL** section and click on the **Add** button. 
+Navigate to the **Share** section and click on the **Add** button.
 
 ![image](/images/docs/share-url.png)
 
 Fill out the form details and click the **Save** button.
 
 ![image](/images/docs/share-url-form.png)
+
+| Field | Description |
+| --- | --- |
+| Name | A name for the share, shown in the list of shares. |
+| Theme | The appearance of the shared page: **System**, **Light**, or **Dark**. |
+| Filters | Lets visitors filter the shared page by dimensions, segments, and cohorts. When off, filters are ignored, including in requests made directly to the share's API. |
+| Pages | The views visitors can open. Click **Select all** to share every view. |
 
 The application will auto-generate a **Share URL**. Click on the link to access your share page. 
 

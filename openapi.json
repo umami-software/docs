@@ -18724,6 +18724,811 @@
         "x-umami-source": "src/app/api/websites/[websiteId]/active/contract.ts"
       }
     },
+    "/api/websites/{websiteId}/ai-requests": {
+      "get": {
+        "description": "Returns document requests from AI crawlers and agents reported by the site's server or CDN, counted by provider, role, verification method, path and HTTP status. Visitor filters do not apply. enabled is false when no AI_AGENT_KEYS secret is configured for the website. At most 500 rows are returned; truncated is true when more matched.",
+        "operationId": "getWebsiteAiRequests",
+        "parameters": [
+          {
+            "description": "ID of the website.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "startAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "End of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "endAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "rows": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "provider": {
+                            "type": "string"
+                          },
+                          "requests": {
+                            "type": "number"
+                          },
+                          "role": {
+                            "description": "Role the agent declares: training, search, fetch, review or agent.",
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "number"
+                          },
+                          "urlPath": {
+                            "description": "Path portion of the page URL.",
+                            "type": "string"
+                          },
+                          "verification": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "role",
+                          "verification",
+                          "urlPath",
+                          "status",
+                          "requests"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "rows",
+                    "truncated"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get automated document requests grouped by provider and verification",
+        "tags": [
+          "Websites"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/ai-requests/contract.ts"
+      },
+      "post": {
+        "description": "Requires the website-specific AI_AGENT_KEYS bearer secret. Only pass verifiedSigner after an edge service has verified the request signature.",
+        "operationId": "sendAiRequest",
+        "parameters": [
+          {
+            "description": "ID of the website.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "ip": {
+                    "anyOf": [
+                      {
+                        "format": "ipv4",
+                        "pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$",
+                        "type": "string"
+                      },
+                      {
+                        "format": "ipv6",
+                        "pattern": "^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "maxLength": 500,
+                    "minLength": 1,
+                    "pattern": "^\\/(?!\\/)[^?#\\s\\\\\\p{Cc}]*$",
+                    "type": "string"
+                  },
+                  "requestId": {
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "maximum": 599,
+                    "minimum": 100,
+                    "type": "integer"
+                  },
+                  "userAgent": {
+                    "maxLength": 1024,
+                    "type": "string"
+                  },
+                  "verifiedSigner": {
+                    "enum": [
+                      "https://chatgpt.com",
+                      "https://agent.bot.goog"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "requestId",
+                  "path",
+                  "status",
+                  "userAgent"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            },
+            "description": "Successful response."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "not-found",
+                    "message": "Not found.",
+                    "status": 404
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Report an automated document request from a trusted server",
+        "tags": [
+          "Collection"
+        ],
+        "x-umami-audience": "collect",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/ai-requests/contract.ts"
+      }
+    },
+    "/api/websites/{websiteId}/ai-traffic": {
+      "get": {
+        "description": "Returns visits from AI assistants and AI search with engagement totals, visits over time by provider, and breakdowns by provider, entry page, channel and detection method. Each visit is credited once, by its first recognized pageview. Set conversion to an event name to count visits that triggered it. Entry pages are limited to 500; truncated is true when more matched.",
+        "operationId": "getWebsiteAiTraffic",
+        "parameters": [
+          {
+            "description": "ID of the website.",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL path.",
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by referring URL.",
+            "in": "query",
+            "name": "referrer",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page title.",
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by page URL query string.",
+            "in": "query",
+            "name": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Operating system used by the visitor.",
+            "in": "query",
+            "name": "os",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Browser used by the visitor.",
+            "in": "query",
+            "name": "browser",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Device category used by the visitor.",
+            "in": "query",
+            "name": "device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Country code of the visitor.",
+            "in": "query",
+            "name": "country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Region or subdivision of the visitor.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "City of the visitor.",
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tag attached to the tracked activity.",
+            "in": "query",
+            "name": "tag",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Hostname on which the activity occurred.",
+            "in": "query",
+            "name": "hostname",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Custom identifier assigned to the visitor.",
+            "in": "query",
+            "name": "distinctId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Preferred language reported by the visitor browser.",
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by custom event name.",
+            "in": "query",
+            "name": "event",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign source.",
+            "in": "query",
+            "name": "utmSource",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign medium.",
+            "in": "query",
+            "name": "utmMedium",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign name.",
+            "in": "query",
+            "name": "utmCampaign",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign content.",
+            "in": "query",
+            "name": "utmContent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UTM campaign search term.",
+            "in": "query",
+            "name": "utmTerm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved segment used to filter results.",
+            "in": "query",
+            "name": "segment",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of a saved cohort used to filter visitors.",
+            "in": "query",
+            "name": "cohort",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Event type: 1 for a pageview or 2 for a custom event.",
+            "in": "query",
+            "name": "eventType",
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Set a non-empty value to exclude visits with only one pageview.",
+            "in": "query",
+            "name": "excludeBounce",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Whether records must match all filters or any filter.",
+            "in": "query",
+            "name": "match",
+            "schema": {
+              "enum": [
+                "all",
+                "any"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "startAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "End of the date range as a Unix timestamp in milliseconds.",
+            "in": "query",
+            "name": "endAt",
+            "required": true,
+            "schema": {
+              "maximum": 8640000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "IANA time zone used to interpret dates and group results, for example America/New_York.",
+            "in": "query",
+            "name": "timezone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Time interval used to group results: minute, hour, day, month, or year.",
+            "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "conversion",
+            "schema": {
+              "maxLength": 50,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "channels": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "conversions": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "visits": {
+                            "description": "Visit counts for the selected period.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "visits",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "methods": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "conversions": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "visits": {
+                            "description": "Visit counts for the selected period.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "visits",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "pages": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "conversions": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "visits": {
+                            "description": "Visit counts for the selected period.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "visits",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "providers": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "conversions": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "description": "Display name of the resource.",
+                            "type": "string"
+                          },
+                          "visits": {
+                            "description": "Visit counts for the selected period.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "visits",
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "series": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "date": {
+                            "type": "string"
+                          },
+                          "provider": {
+                            "type": "string"
+                          },
+                          "visits": {
+                            "description": "Visit counts for the selected period.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "provider",
+                          "date",
+                          "visits"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "summary": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "bounces": {
+                          "description": "Number of visits with only one pageview.",
+                          "type": "number"
+                        },
+                        "conversions": {
+                          "type": "number"
+                        },
+                        "shareOfVisits": {
+                          "type": "number"
+                        },
+                        "totalTime": {
+                          "type": "number"
+                        },
+                        "visitors": {
+                          "description": "Unique visitor counts for the selected period.",
+                          "type": "number"
+                        },
+                        "visits": {
+                          "description": "Visit counts for the selected period.",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "visits",
+                        "visitors",
+                        "shareOfVisits",
+                        "bounces",
+                        "totalTime"
+                      ],
+                      "type": "object"
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "summary",
+                    "series",
+                    "providers",
+                    "pages",
+                    "channels",
+                    "methods",
+                    "truncated"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "bad-request",
+                    "message": "Bad request.",
+                    "status": 400
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "unauthorized",
+                    "message": "Unauthorized.",
+                    "status": 401
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get AI traffic, engagement and referral breakdowns",
+        "tags": [
+          "Websites"
+        ],
+        "x-umami-audience": "public",
+        "x-umami-contract": "explicit",
+        "x-umami-source": "src/app/api/websites/[websiteId]/ai-traffic/contract.ts"
+      }
+    },
     "/api/websites/{websiteId}/annotations": {
       "get": {
         "description": "Returns a paginated list of dated notes for the website, optionally filtered by date range or search text.",

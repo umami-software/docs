@@ -106,7 +106,10 @@ const card = async (page, text) => {
     let node = el.parentElement;
     while (node && node !== document.body) {
       const { width, height } = node.getBoundingClientRect();
-      if (parseFloat(getComputedStyle(node).borderTopWidth) > 0 && width >= 300 && height >= 80) {
+      // Cards draw their edge with a ring (a box shadow) rather than a border.
+      const edged =
+        parseFloat(getComputedStyle(node).borderTopWidth) > 0 || node.dataset.slot === 'card';
+      if (edged && width >= 300 && height >= 80) {
         break;
       }
       node = node.parentElement;
@@ -114,6 +117,25 @@ const card = async (page, text) => {
     (node ?? el).setAttribute('data-shot-card', '');
   });
   return page.locator('[data-shot-card]');
+};
+
+// A section heading and what sits under it, such as a card or table, for sections whose
+// heading is outside the card: the nearest block around the heading that holds more than it.
+const headed = async (page, name) => {
+  const heading = page.getByRole('heading', { name, exact: true }).first();
+  await heading.waitFor();
+  await heading.evaluate(el => {
+    for (const marked of document.querySelectorAll('[data-shot-headed]')) {
+      marked.removeAttribute('data-shot-headed');
+    }
+    const height = el.getBoundingClientRect().height;
+    let node = el.parentElement;
+    while (node.parentElement && node.getBoundingClientRect().height < height * 3) {
+      node = node.parentElement;
+    }
+    node.setAttribute('data-shot-headed', '');
+  });
+  return page.locator('[data-shot-headed]');
 };
 
 // The widest block around an element that is still narrower than the content area, such as
@@ -301,18 +323,25 @@ export const shots = [
       datePicker(page),
     ],
   },
-  { name: 'website-tracking-code', path: SETTINGS, target: page => card(page, 'Tracking code') },
+  {
+    name: 'website-tracking-code',
+    path: SETTINGS,
+    target: async page => [await headed(page, 'Tracking code')],
+  },
   {
     name: 'website-transfer',
     path: SETTINGS,
     target: page => card(page, button(page, 'Transfer')),
   },
   { name: 'website-transfer-form', path: SETTINGS, setup: click('Transfer'), target: dialog },
-  { name: 'share-url', path: SETTINGS, target: page => card(page, 'Share') },
+  { name: 'share-url', path: SETTINGS, target: async page => [await headed(page, 'Share')] },
   {
     name: 'share-url-form',
     path: SETTINGS,
-    setup: async page => (await card(page, 'Share')).getByRole('button', { name: 'Add' }).click(),
+    setup: async page => {
+      await (await headed(page, 'Share')).getByRole('button', { name: 'Add' }).click();
+      await dialog(page).getByRole('textbox', { name: 'Name' }).fill('Client report');
+    },
     target: dialog,
   },
   { name: 'share-details', path: '/share/demo-saas-share' },
@@ -693,6 +722,17 @@ export const shots = [
       page.getByRole('table').last().getByRole('row').nth(3),
     ],
   },
+  { name: 'ai-traffic-details', path: '/websites/{saas}/ai-traffic' },
+  {
+    name: 'ai-traffic-conversion',
+    path: '/websites/{saas}/ai-traffic',
+    setup: async page => {
+      await button(page, 'Add conversion').click();
+      await page.getByRole('combobox', { name: 'Event name' }).click();
+      await page.getByRole('option', { name: 'signup_completed' }).click();
+    },
+    target: dialog,
+  },
   { name: 'utm-details', path: '/websites/{saas}/utm' },
   { name: 'performance-details', path: '/websites/{saas}/performance' },
   {
@@ -899,7 +939,6 @@ export const shots = [
   {
     name: 'team-member-edit',
     path: '/settings/teams/{team}',
-    setup: tableView,
     target: page => [
       page.getByRole('heading', { name: 'Members' }),
       page.getByRole('table').last(),

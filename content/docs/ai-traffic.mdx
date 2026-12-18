@@ -1,0 +1,101 @@
+---
+title: AI traffic
+description: See the visits that AI assistants such as ChatGPT, Perplexity, Claude, and Gemini send to your website, with engagement, entry pages, and conversions by provider.
+---
+
+*Available since v3.6.0*
+
+**AI traffic** shows the visits that come from AI assistants and AI search features, such as a visitor clicking a
+link in a ChatGPT or Perplexity answer. Use it to see how much traffic AI tools send you, which providers send it,
+which pages they link to, and whether those visitors convert.
+
+To open the report, select a website and click **AI traffic** under **Traffic** in the sidebar. The report uses the
+date range and [filters](/docs/filters) at the top of the page.
+
+![image](/images/docs/ai-traffic-details.png)
+
+## Metrics
+
+| Metric | Description |
+| --- | --- |
+| AI visitors | Unique visitors with at least one visit from an AI source. |
+| AI visits | Visits that came from an AI source. |
+| Share of visits | AI visits as a percentage of all visits that match the date range and filters. |
+| Bounce rate | Percentage of AI visits with only one pageview or event. |
+| Visit duration | Average time spent on the site per AI visit. |
+
+The chart shows AI visits over time, stacked by provider. Click the bar and line icons to switch the chart type.
+
+## Breakdowns
+
+Four tables group the same AI visits. Each shows the top 10 rows; click **More** to see the rest. Percentages are
+shares of all AI visits.
+
+| Table | Groups visits by |
+| --- | --- |
+| Providers | The AI tool that sent the visit, such as ChatGPT or Perplexity. |
+| Entry pages | The first page of the visit. Up to 500 pages are listed. |
+| Channels | **AI assistant** for links in an assistant's answer, **AI search** for links from Google's AI features, and **Paid AI** for paid links, such as ChatGPT ads or assistant links tagged with a paid `utm_medium` like `cpc`. |
+| Detection methods | How Umami recognized the visit. See [How visits are detected](#how-visits-are-detected). |
+
+## Add a conversion
+
+To see which AI visits convert, click **Add conversion**, choose a custom [event](/docs/track-events), and click
+**Apply**. A **Conversions** column appears in each table. It counts the visits in which the event was triggered at
+least once.
+
+![image](/images/docs/ai-traffic-conversion.png)
+
+To hide the column, click the event name and then **Remove**.
+
+## How visits are detected
+
+Umami checks the first page of each visit for signs that an AI tool sent it. Each visit counts once.
+
+| Detected via | When it applies |
+| --- | --- |
+| Referrer | The referrer is a known AI provider, such as `chatgpt.com` or `perplexity.ai`. |
+| UTM source | There is no referrer, but `utm_source` names an AI provider, such as `utm_source=chatgpt.com`. ChatGPT adds this tag to the links it cites. |
+| Referrer + UTM | The referrer and `utm_source` name the same provider. |
+| Conflicting UTM | The referrer and `utm_source` name different AI providers. The visit is credited to the referrer. |
+| Google tag | The link carries `googsrc=ai-uk`, which Google adds to UK links from AI Overviews, AI Mode, and AI features in Discover. The provider is shown as Google. |
+| Ad reference | The link carries an `oppref` parameter, which marks a click on a ChatGPT ad. |
+
+If the referrer is another website, such as a forum that reposted a ChatGPT link, the visit is credited to that
+website, not to the AI provider.
+
+The recognized providers are:
+
+| Provider | Referrer domains | `utm_source` values |
+| --- | --- | --- |
+| ChatGPT | `chatgpt.com`, `chat.openai.com` | `chatgpt.com`, `chat.openai.com`, `chatgpt` |
+| Claude | `claude.ai` | `claude.ai`, `claude` |
+| Copilot | `copilot.microsoft.com` | `copilot.microsoft.com`, `copilot` |
+| DeepSeek | `chat.deepseek.com` | `chat.deepseek.com`, `deepseek` |
+| Doubao | `doubao.com` | `doubao.com`, `doubao` |
+| Gemini | `gemini.google.com`, `bard.google.com` | `gemini.google.com`, `bard.google.com`, `gemini` |
+| Grok | `grok.com` | `grok.com`, `grok` |
+| Kimi | `kimi.com`, `kimi.moonshot.cn` | `kimi.com`, `kimi.moonshot.cn`, `kimi` |
+| Le Chat | `chat.mistral.ai` | `chat.mistral.ai`, `lechat` |
+| Meta AI | `meta.ai` | `meta.ai`, `metaai` |
+| NotebookLM | `notebooklm.google.com` | `notebooklm.google.com`, `notebooklm` |
+| Perplexity | `perplexity.ai` | `perplexity.ai`, `perplexity` |
+| Qwen | `chat.qwen.ai`, `chat.qwenlm.ai` | `chat.qwen.ai`, `chat.qwenlm.ai`, `qwen` |
+
+Subdomains of these referrer domains also match, such as `www.perplexity.ai`. `utm_source` must match a value
+exactly, ignoring case.
+
+The same rules decide the **LLM** channel in the channels table on the overview and in other reports. In those
+reports, AI search visits count as **Organic search** and Paid AI visits as **Paid ads**.
+
+## Limitations
+
+- **Visits without a referrer or tag show as Direct.** Some AI apps open links without a referrer. Umami can only
+  recognize those visits when the link carries a `utm_source` tag.
+- **Query parameters must reach Umami.** UTM source, Google tag, and Ad reference detection read the page URL's
+  query string. With [`data-exclude-search`](/docs/tracker-configuration#data-exclude-search) turned on, those
+  visits can't be recognized.
+- **A tagged link isn't proof of a click.** A link copied from an AI answer keeps its `utm_source` tag, so a visit
+  from a shared link can count as AI traffic.
+- **Crawlers aren't counted.** The report counts visits from people. AI crawlers and agents that fetch pages without
+  running the tracker don't appear, and Umami filters out known bots.

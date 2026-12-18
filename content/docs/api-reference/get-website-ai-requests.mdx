@@ -1,0 +1,5 @@
+---
+title: "Get automated document requests grouped by provider and verification"
+description: "Returns document requests from AI crawlers and agents reported by the site's server or CDN, counted by provider, role, verification method, path and HTTP status. Visitor filters do not apply. enabled is false when no AI_AGENT_KEYS secret is configured for the website. At most 500 rows are returned; truncated is true when more matched."
+openapi: GET /api/websites/{websiteId}/ai-requests
+---

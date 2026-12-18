@@ -349,6 +349,10 @@
                 "title": "Breakdown"
               },
               {
+                "page": "ai-traffic",
+                "title": "AI traffic"
+              },
+              {
                 "page": "goals",
                 "title": "Goals"
               },
@@ -751,6 +755,28 @@
                     "page": "api-reference/post-admin2fa-global",
                     "title": "Set the two-factor requirement for everyone",
                     "method": "POST"
+                  }
+                ]
+              },
+              {
+                "group": "AI traffic",
+                "pages": [
+                  {
+                    "page": "api-reference/get-website-ai-traffic",
+                    "title": "Get website AI traffic",
+                    "method": "GET"
+                  },
+                  {
+                    "page": "api-reference/get-website-ai-requests",
+                    "title": "Get website AI requests",
+                    "method": "GET",
+                    "hidden": true
+                  },
+                  {
+                    "page": "api-reference/send-ai-request",
+                    "title": "Report an AI request",
+                    "method": "POST",
+                    "hidden": true
                   }
                 ]
               },

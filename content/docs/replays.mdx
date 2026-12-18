@@ -45,6 +45,8 @@ You will also need to add the recorder script to your website. The recorder is a
 <Callout title="Notes">
 
 - Only sessions that start after enabling the feature will be recorded. Existing session history will not be backfilled.
+- Hidden inputs are never recorded, and page URLs are recorded without their query string or fragment, at every
+  mask level. Available since v3.6.0.
 - On Umami Cloud, session replays are stored for **30 days**. [Saved replays](#saving-replays) are kept.
 - On self-hosted installs, session replays are not deleted automatically.
 

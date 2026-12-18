@@ -69,6 +69,23 @@ To turn it on, edit the funnel and check **Strict order**. Strict funnels show a
 - **What counts as in between**: Any page view or custom event, including events on the same page. For example, a tracked button click between `/pricing` and `/signup` means the visitor doesn't convert in a strict funnel. Web vitals (performance) data is never counted.
 - **Matching steps**: A page step only matches page views, and an event step only matches custom events.
 
+## Step filters
+
+<Badge>v3.1.0</Badge>
+
+Filters narrow a step to the page views or events with a given value. In the funnel form, add them under a step:
+
+- **Filter**: A built-in field of the page view or event, such as the referrer, page title, query, hostname, tag, or
+  a UTM parameter. Event steps can also filter by path. Available since v3.6.0.
+- **Property**: An [event property](/docs/event-data) of the step's event. Event steps only.
+
+Each filter matches with **Is**, **Is not**, **Contains**, or **Does not contain**.
+
+Visitor fields, such as country, device, and browser, are the same at every step, so steps can't filter by them. To
+narrow the whole funnel, use the [filters](/docs/filters) at the top of the page. Those filters decide who enters the
+funnel at step 1, and later steps aren't filtered by them, because a landing page's referrer and UTM tags aren't
+repeated on the pages that follow.
+
 ## Maximized view
 
 <Badge>v3.5.1</Badge>

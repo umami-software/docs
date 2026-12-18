@@ -5,6 +5,44 @@ description: Notable changes to Umami Cloud and the Umami Cloud API, including n
 
 This page documents notable changes made to **Umami Cloud (cloud.umami.is)** and **API (api.umami.is)**.
 
+## December 18, 2026
+
+**AI traffic**
+
+- Added an [AI traffic](/docs/ai-traffic) report under **Traffic** for each website. It shows visits from AI assistants such as ChatGPT, Perplexity, Claude, and Gemini, with engagement, entry pages, and optional conversions by provider.
+- The **LLM** channel now recognizes DeepSeek, Grok, Le Chat, Qwen, Doubao, Kimi, and NotebookLM, and matches referrer domains exactly instead of by substring. Visits with no referrer and a `utm_source` such as `chatgpt.com` now count as **LLM** instead of **Direct**. Channels are calculated when you view a report, so past dates change too.
+
+**Funnels**
+
+- Funnel steps can now be [filtered](/docs/funnel#step-filters) by built-in fields such as referrer, page title, hostname, and UTM parameters, in addition to event properties.
+- The filters at the top of the page now apply only to who enters the funnel at step 1. Later steps are no longer filtered, so a landing page's referrer or UTM tags no longer cause drop-off that didn't happen.
+
+**Metrics**
+
+- Added a **Host path** view under **Pages** that counts pageviews by hostname and path, for websites that track several hostnames.
+
+**Session replays**
+
+- Hidden inputs are no longer recorded, and page URLs are recorded without their query string or fragment.
+
+**Shares**
+
+- Turning off **Filters** on a share now also stops filters from being applied through the share's API requests.
+
+**API: AI traffic**
+
+- `GET /api/websites/:websiteId/ai-traffic`: **Added** — returns AI visits with engagement totals, visits over time by provider, and breakdowns by provider, entry page, channel, and detection method. Accepts the standard date range and filter parameters, and an optional `conversion` event name.
+
+**API: Funnels**
+
+- `POST /api/websites/:websiteId/funnels`, `POST /api/websites/:websiteId/funnels/:funnelId`, and `GET /api/websites/:websiteId/funnels/stats`: Step filters accept `source: "field"` to filter by a built-in field. Filters on page steps must use built-in fields. Unsupported fields return `400 Bad Request`.
+
+**API: Websites**
+
+- `GET /api/websites/:websiteId/metrics/expanded`: Accepts `type=hostPath`.
+- `GET /api/websites/:websiteId/performance/stats`: Each metric now includes `count`, the number of samples behind its percentiles.
+- `GET /api/websites/:websiteId/export`: Accepts an optional `limit`, the maximum number of rows in each CSV. Defaults to `500`, up to `10000`.
+
 ## December 4, 2026
 
 **Billing**
