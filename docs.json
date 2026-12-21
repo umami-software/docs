@@ -554,6 +554,10 @@
                 "title": "Running on Cloudzy"
               },
               {
+                "page": "guides/running-on-control-plane",
+                "title": "Running on Control Plane"
+              },
+              {
                 "page": "guides/running-on-digitalocean",
                 "title": "Running on DigitalOcean"
               },
