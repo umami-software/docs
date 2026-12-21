@@ -1,0 +1,88 @@
+---
+title: Running on Gregale
+description: Deploy the Umami container with managed PostgreSQL, run migrations with a separate database role, and change the initial administrator password before opening access.
+---
+
+The [Gregale starter](https://github.com/gregale-dev/umami-postgres) uses the official Umami image and a dedicated PostgreSQL schema.
+It runs migrations in a release task before sending traffic to the new version.
+The web process only needs access to application data.
+
+## Prerequisites
+
+- Install the [Gregale CLI](https://gregale.dev/docs/install) and run `gregale login`.
+- Use a plan with managed PostgreSQL and room for the unpacked image. The tested Umami 3.5.1 image used about 1.26 GB of filesystem space.
+- Use Bash, Git and OpenSSL for the following commands.
+
+## Prepare the database
+
+Clone the starter and create a private app.
+Keep the same shell open so you can reuse the generated names.
+
+```bash
+git clone https://github.com/gregale-dev/umami-postgres
+cd umami-postgres
+APP="analytics-$(openssl rand -hex 5)"
+DB="$APP-db"
+gregale deploy --name "$APP" --size medium --require-authn --create-only
+gregale postgres create "$DB" --class development --postgres-major 17 --scale-to-zero
+gregale postgres get "$DB"
+```
+
+Wait for the database to report `ready`.
+Attach the [two database roles](https://gregale.dev/docs/postgres-connect-app#choose-the-access-level) to the same app.
+
+```bash
+gregale postgres attach "$DB" "$APP" --env DATABASE_URL --access read_write
+gregale postgres attach "$DB" "$APP" --env MIGRATION_DATABASE_URL --access migration
+```
+
+The release task migrates the `umami` schema and checks that the runtime role can read the user table.
+A successful HTTP heartbeat alone cannot confirm those permissions.
+
+## Secure the first login
+
+Keep the app private while it has the default administrator password.
+Save a new password of at least 20 characters in a password manager.
+Enter it when prompted.
+
+```bash
+read -r -s -p "New administrator password " PASS
+printf '\n'
+printf 'BOOTSTRAP_PASSWORD=%s\n' "$PASS" | gregale env set --app "$APP" --from-stdin
+unset PASS
+printf 'APP_SECRET=%s\n' "$(openssl rand -hex 32)" | gregale env set --app "$APP" --from-stdin --class ephemeral
+gregale deploy --name "$APP" --size medium --require-authn --wait
+```
+
+Generate `APP_SECRET` once and keep it stable across releases.
+The [ephemeral delivery class](https://gregale.dev/docs/cli-secrets) disables snapshot restoration for this app, so an idle instance starts with a fresh process.
+
+On a new installation, run the starter's first-login helper in a temporary task.
+It contacts Umami over loopback, changes the administrator password and verifies a second login.
+
+```bash
+gregale app exec "$APP" -- node -e "$(cat first-login.cjs)"
+```
+
+If verification fails, keep the app private and check the release logs.
+After verification succeeds, remove the temporary password and restart the app.
+
+```bash
+gregale env unset --app "$APP" BOOTSTRAP_PASSWORD --yes
+gregale app restart "$APP" --fresh --wait
+```
+
+## Verify tracking
+
+The default platform gate returns HTTP 401 to visitors without Gregale credentials.
+After securing the administrator account, configure [access to the app](https://gregale.dev/docs/apps) so visitors can load the tracker and send events.
+Never put a platform API key in the tracking script.
+
+Sign in as `admin` with the new password, add a website and install the tracking script on a test page.
+Visit the page and confirm a pageview appears in the dashboard.
+Restart the app and confirm the visit remains visible.
+For a new test installation, you can also check the event count directly.
+
+```bash
+gregale postgres query "$DB" --app "$APP" 'SELECT count(*) FROM umami.website_event'
+```
