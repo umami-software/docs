@@ -1,0 +1,28 @@
+---
+title: Running on Selfhost.dev
+description: Deploy Umami with its own PostgreSQL on a dedicated server from Selfhost.dev's one-click template, with HTTPS and your own admin login.
+---
+
+[Selfhost.dev](https://selfhost.dev) runs open source apps on a dedicated server it provisions and manages. Its [one-click Umami template](https://selfhost.dev/deploy/umami/?utm_source=umami&utm_medium=docs&utm_campaign=oss_partnerships) runs the official image (`ghcr.io/umami-software/umami:3.5.1`) beside its own PostgreSQL 17, with HTTPS for the dashboard and the tracking script.
+
+## Deploy Umami
+
+[![Deploy on Selfhost.dev](https://selfhost.dev/logos/deploy-on-selfhost.svg)](https://selfhost.dev/deploy/umami/?utm_source=umami&utm_medium=docs&utm_campaign=oss_partnerships)
+
+1. Open the [Umami template](https://selfhost.dev/deploy/umami/?utm_source=umami&utm_medium=docs&utm_campaign=oss_partnerships) and click **Launch Umami**.
+2. Keep the username `admin` or choose another without spaces, and set a password of 12 to 72 characters.
+3. When the console reads Running, open your Umami address and sign in with that login.
+
+The default `admin` / `umami` login never works on these servers: the template replaces it with yours after Umami's migrations and before its first request, and the server does not start without it. `APP_SECRET` is generated and kept, `TRUSTED_PROXIES` is set to the platform's network, and telemetry is off.
+
+## Start collecting data
+
+1. Follow [Add a website](/docs/add-a-website) to register your website in Umami.
+2. Follow [Collect data](/docs/collect-data) to add the tracking script to your website.
+3. Visit your website and confirm that activity appears in the Umami dashboard.
+
+## Good to know
+
+- Umami sends no email as installed, and two-factor sign-in is off because the template sets no key for it.
+- The tracker keeps Umami's default script name, which some ad blockers include.
+- Daily server backups are optional; for a portable copy, take a `pg_dump` of the database.
